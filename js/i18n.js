@@ -20,6 +20,7 @@
 
         OG_LOCALE = {};
         LOCALE_RTL = {};
+        LOCALE_META = {};
 
         SUPPORTED.forEach(function (code) {
             var meta = cfg.locales[code] || {};
@@ -39,10 +40,20 @@
         }
     }
 
-    var NON_DEFAULT_PATH = /^\/(he)(\/|$)/;
+    function escapeRegExp(str) {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
 
-    function isNonDefaultLocalePath() {
-        return NON_DEFAULT_PATH.test(window.location.pathname);
+    function replaceLocaleTokens(value) {
+        if (typeof value !== 'string') return value;
+        var meta = LOCALE_META[currentLocale] || {};
+        var next = value;
+
+        if (meta.bookTitle && meta.bookTitleSource) {
+            next = next.replace(new RegExp(escapeRegExp(meta.bookTitleSource), 'g'), meta.bookTitle);
+        }
+
+        return next;
     }
 
     function loadConfig() {
@@ -96,7 +107,7 @@
         if (val == null || val === '') {
             return fallback != null ? fallback : key;
         }
-        return val;
+        return replaceLocaleTokens(val);
     }
 
     function fetchLocale(locale) {
@@ -115,16 +126,17 @@
     function setMetaContent(selector, content) {
         if (!content || String(content).indexOf('meta.') === 0) return;
         var el = document.querySelector(selector);
-        if (el) el.setAttribute('content', content);
+        if (el) el.setAttribute('content', replaceLocaleTokens(content));
     }
 
-    function applyHebrewStructuredData() {
-        if (currentLocale !== 'he') return;
+    function applyStructuredDataLocaleVars() {
         var name = t('brand.name');
-        if (!name || name === 'brand.name') return;
         document.querySelectorAll('script[type="application/ld+json"]').forEach(function (script) {
-            if (script.textContent.indexOf('Lark Elwood') === -1) return;
-            script.textContent = script.textContent.replace(/Lark Elwood/g, name);
+            var text = replaceLocaleTokens(script.textContent);
+            if (currentLocale === 'he' && name && name !== 'brand.name' && text.indexOf('Lark Elwood') !== -1) {
+                text = text.replace(/Lark Elwood/g, name);
+            }
+            script.textContent = text;
         });
     }
 
@@ -156,7 +168,7 @@
         setMetaContent('meta[name="author"]', t('meta.author'));
         setMetaContent('meta[property="og:site_name"]', t('meta.ogSiteName'));
 
-        applyHebrewStructuredData();
+        applyStructuredDataLocaleVars();
     }
 
     function applyToDom() {
@@ -346,19 +358,16 @@
         currentLocale = fromPath ? normalizeLocale(fromPath) : DEFAULT;
         applyDocumentLocale();
 
-        if (currentLocale === DEFAULT) {
-            finishInit();
-            return;
-        }
-
         fetchLocale(currentLocale)
+            .catch(function () {
+                if (currentLocale === DEFAULT) return {};
+                currentLocale = DEFAULT;
+                applyDocumentLocale();
+                return fetchLocale(DEFAULT).catch(function () { return {}; });
+            })
             .then(function (data) {
                 strings = data || {};
                 applyToDom();
-            })
-            .catch(function () {
-                currentLocale = DEFAULT;
-                applyDocumentLocale();
             })
             .then(finishInit);
     }
@@ -370,13 +379,7 @@
     };
 
     function bootstrap() {
-        if (!isNonDefaultLocalePath()) {
-            currentLocale = DEFAULT;
-            applyDocumentLocale();
-            finishInit();
-            loadConfig();
-            return;
-        }
+        document.documentElement.classList.add('i18n-pending');
         loadConfig().then(init);
     }
 
