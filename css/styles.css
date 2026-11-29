@@ -2140,6 +2140,50 @@ main, footer {
     margin-inline: auto;
 }
 
+.countdown-block--site {
+    margin-top: 1.6rem;
+}
+
+.countdown-label {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 215, 255, 0.7);
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.countdown-item {
+    padding: 0.95rem 0.55rem 0.8rem;
+    border: 1px solid rgba(0, 200, 255, 0.18);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.countdown-value {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 4.4vw, 1.9rem);
+    line-height: 1;
+    color: #eef6fb;
+}
+
+.countdown-unit {
+    display: block;
+    margin-top: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(190, 210, 225, 0.72);
+}
+
 .closing-signup-form-wrap {
     margin-top: clamp(1.75rem, 5vw, 2.5rem);
 }
@@ -2290,6 +2334,10 @@ main, footer {
     .closing-signup-section {
         padding-inline: max(1rem, env(safe-area-inset-left, 0px));
         padding-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    .countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 

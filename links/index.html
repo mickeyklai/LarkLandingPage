@@ -91,7 +91,7 @@
         }
 
         .actions {
-            padding: 1.8rem 0 2rem;
+            padding: 1.5rem 0 2rem;
         }
 
         .link-button {
@@ -131,6 +131,49 @@
             font-size: 0.98rem;
             font-weight: 500;
             line-height: 1.35;
+        }
+
+        .countdown-block {
+            padding: 1.55rem 0 0.1rem;
+            text-align: center;
+        }
+
+        .countdown-label {
+            margin: 0 0 0.85rem;
+            color: var(--primary);
+            font-size: 0.76rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.55rem;
+        }
+
+        .countdown-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.8rem 0.35rem 0.7rem;
+        }
+
+        .countdown-value {
+            display: block;
+            color: var(--primary);
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-style: italic;
+            line-height: 1;
+        }
+
+        .countdown-unit {
+            display: block;
+            margin-top: 0.35rem;
+            color: rgba(69, 69, 69, 0.72);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
         }
 
         .socials {
@@ -211,6 +254,12 @@
                 padding-top: 2.1rem;
             }
         }
+
+        @media (max-width: 370px) {
+            .countdown-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
     </style>
 </head>
 <body>
@@ -220,6 +269,28 @@
                 <div class="avatar" aria-hidden="true">LE</div>
                 <h1>Lark Elwood</h1>
                 <p class="tagline">Dark romance author. Creator of complicated characters and questionable fictional men.</p>
+            </div>
+
+            <div class="countdown-block" data-countdown-target="2027-01-29T00:00:00">
+                <p class="countdown-label">Countdown to release</p>
+                <div class="countdown-grid" aria-label="Release countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-value" data-countdown-value="days">0</span>
+                        <span class="countdown-unit">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" data-countdown-value="hours">00</span>
+                        <span class="countdown-unit">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" data-countdown-value="minutes">00</span>
+                        <span class="countdown-unit">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" data-countdown-value="seconds">00</span>
+                        <span class="countdown-unit">Seconds</span>
+                    </div>
+                </div>
             </div>
 
             <div class="actions">
@@ -277,5 +348,6 @@
 
         <footer>&copy; Lark Elwood</footer>
     </main>
+    <script src="../js/countdown.js" defer></script>
 </body>
 </html>
