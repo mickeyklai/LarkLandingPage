@@ -72,9 +72,17 @@
         bootstrapMeta(pixelId.trim());
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', start, { once: true });
+    function startWhenIdle() {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(start, { timeout: 4000 });
+        } else {
+            start();
+        }
+    }
+
+    if (document.readyState === 'complete') {
+        startWhenIdle();
     } else {
-        start();
+        window.addEventListener('load', startWhenIdle, { once: true });
     }
 })();

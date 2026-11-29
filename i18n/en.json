@@ -104,6 +104,7 @@
     "platform": {
       "tiktok": "TikTok",
       "instagram": "Instagram",
+      "youtube": "YouTube",
       "pinterest": "Pinterest",
       "goodreads": "Goodreads",
       "email": "Email",
@@ -113,6 +114,7 @@
     },
     "tiktok": "Dark romance hooks, mood videos, and teasers from the book",
     "instagram": "Aesthetics, quotes, cover reveals, and visual atmosphere",
+    "youtube": "Book trailers, author updates, and dark romance content",
     "pinterest": "Mood boards, aesthetics, and book-adjacent inspiration",
     "goodreads": "Add <em>Independent</em> to your shelf and follow for reviews and release updates",
     "email": "First access to releases, bonus pages, and ARC news. The reader list gets everything first",

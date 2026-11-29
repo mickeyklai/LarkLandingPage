@@ -39,6 +39,12 @@
         }
     }
 
+    var NON_DEFAULT_PATH = /^\/(he)(\/|$)/;
+
+    function isNonDefaultLocalePath() {
+        return NON_DEFAULT_PATH.test(window.location.pathname);
+    }
+
     function loadConfig() {
         return fetch('/i18n/locales.json', { credentials: 'same-origin' })
             .then(function (res) {
@@ -364,6 +370,13 @@
     };
 
     function bootstrap() {
+        if (!isNonDefaultLocalePath()) {
+            currentLocale = DEFAULT;
+            applyDocumentLocale();
+            finishInit();
+            loadConfig();
+            return;
+        }
         loadConfig().then(init);
     }
 

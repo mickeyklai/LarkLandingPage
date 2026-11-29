@@ -9,6 +9,13 @@ node_modules/
 .env.local
 .env.*.local
 
+# Generated Pinterest assets — regenerate with `npm run pins`
+out/
+
+# Pinterest OAuth tokens + drip-publish queue — never commit these
+.pinterest-tokens.json
+.pins-publish-state.json
+
 # OS / editor noise
 .DS_Store
 

@@ -50,10 +50,9 @@
     var smokeParticles = [];
 
     var loader = new THREE.TextureLoader();
-    loader.crossOrigin = 'anonymous';
 
     loader.load(
-        'https://s3-us-west-2.amazonaws.com/s.cdpn.io/95637/Smoke-Element.png',
+        '/assets/smoke-element.png',
         function (smokeTexture) {
             var smokeMaterial = new THREE.MeshLambertMaterial({
                 color      : 0x276793,   /* ← brand colour */

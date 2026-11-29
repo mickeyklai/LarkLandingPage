@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd job: fires the Pinterest drip publisher at the two daily slots.
+
+  The script itself decides whether anything is due, so running it more often
+  than the schedule is harmless — and it catches up after the Mac was asleep.
+
+  Install:
+    cp scripts/com.larkelwood.pins-publish.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.larkelwood.pins-publish.plist
+
+  Check / remove:
+    launchctl list | grep pins-publish
+    tail -f /tmp/larkelwood-pins-publish.log
+    launchctl unload ~/Library/LaunchAgents/com.larkelwood.pins-publish.plist
+
+  Adjust the two Hour values if you change --times in the publish plan.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.larkelwood.pins-publish</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/node</string>
+        <string>scripts/publish-pins.cjs</string>
+        <string>--run</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/a/repos/LarkLandingPage</string>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Hour</key><integer>11</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key><integer>20</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+    </array>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/larkelwood-pins-publish.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/larkelwood-pins-publish.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

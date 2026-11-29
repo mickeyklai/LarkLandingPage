@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="i18n-pending">
+<html lang="en">
 <head>
     <script src="/i18n/locale-detect.js"></script>
     <style>.i18n-pending body{visibility:hidden}</style>
@@ -54,9 +54,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.sanity.io">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <script async src="https://tally.so/widgets/embed.js"></script>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
 
+    <link rel="preload" href="/assets/blue-eye.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="stylesheet" href="/css/styles.css">
 
     <!-- Analytics pixel IDs: injected at deploy via scripts/inject-analytics-env.cjs -->
@@ -94,7 +95,8 @@
                     "Spicy romance"
                 ],
                 "sameAs": [
-                    "https://www.instagram.com/larkelwood",
+                    "https://www.instagram.com/larkelwoodauthor/",
+                    "https://www.youtube.com/@LarkElwoodAuthor",
                     "https://www.pinterest.com/larkelwood",
                     "https://www.tiktok.com/@larkelwood",
                     "https://x.com/larkelwood",
@@ -288,22 +290,31 @@
                 <span class="bf bf-vl"></span>
                 <span class="bf bf-vr"></span>
             </div>
-            <img
-                class="hero-smoke"
-                src="/assets/blue-smoke.png"
-                alt=""
-                width="1024"
-                height="571"
-                loading="eager"
-            >
-            <img
-                class="hero-eye"
-                src="/assets/blue-eye.png"
-                alt=""
-                width="1024"
-                height="571"
-                loading="eager"
-            >
+            <picture>
+                <source type="image/webp" srcset="/assets/blue-smoke.webp" width="1920" height="1071">
+                <img
+                    class="hero-smoke"
+                    src="/assets/blue-smoke.png"
+                    alt=""
+                    width="1920"
+                    height="1071"
+                    loading="eager"
+                    decoding="async"
+                >
+            </picture>
+            <picture>
+                <source type="image/webp" srcset="/assets/blue-eye.webp" width="1920" height="1071">
+                <img
+                    class="hero-eye"
+                    src="/assets/blue-eye.png"
+                    alt=""
+                    width="1920"
+                    height="1071"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                >
+            </picture>
             <div class="hero-content">
                 <h1 class="hero-title neon-blue"><span class="hero-title-text" data-i18n="book.title">Independent</span></h1>
                 <p class="visually-hidden" data-i18n="brand.heroHidden">Independent — a dark romance novel by Lark Elwood, a dark romance author. A story of obsession, possessive power, and a morally grey hero. Adult readers only.</p>
@@ -320,7 +331,9 @@
                 <p class="hero-social-hint" aria-label="Follow @larkelwood">
                     <a href="https://www.tiktok.com/@larkelwood" target="_blank" rel="noopener noreferrer" data-follow-channel="tiktok" data-i18n="follow.platform.tiktok">TikTok</a>
                     <span class="sep" aria-hidden="true">·</span>
-                    <a href="https://www.instagram.com/larkelwood" target="_blank" rel="noopener noreferrer" data-follow-channel="instagram" data-i18n="follow.platform.instagram">Instagram</a>
+                    <a href="https://www.instagram.com/larkelwoodauthor/" target="_blank" rel="noopener noreferrer" data-follow-channel="instagram" data-i18n="follow.platform.instagram">Instagram</a>
+                    <span class="sep" aria-hidden="true">·</span>
+                    <a href="https://www.youtube.com/@LarkElwoodAuthor" target="_blank" rel="noopener noreferrer" data-follow-channel="youtube" data-i18n="follow.platform.youtube">YouTube</a>
                     <span class="sep" aria-hidden="true">·</span>
                     <a href="https://www.pinterest.com/larkelwood" target="_blank" rel="noopener noreferrer" data-follow-channel="pinterest" data-i18n="follow.platform.pinterest">Pinterest</a>
                     <span class="sep" aria-hidden="true">·</span>
@@ -530,11 +543,19 @@
                         <span class="channel-arrow" aria-hidden="true">→</span>
                     </a>
 
-                    <a class="channel-row" href="https://www.instagram.com/larkelwood" target="_blank" rel="noopener noreferrer" data-follow-channel="instagram">
+                    <a class="channel-row" href="https://www.instagram.com/larkelwoodauthor/" target="_blank" rel="noopener noreferrer" data-follow-channel="instagram">
                         <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></svg></span>
                         <span class="channel-platform" data-i18n="follow.platform.instagram">Instagram</span>
                         <span class="channel-rule" aria-hidden="true"></span>
                         <span class="channel-desc" data-i18n="follow.instagram">Aesthetics, quotes, cover reveals, and visual atmosphere</span>
+                        <span class="channel-arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="channel-row" href="https://www.youtube.com/@LarkElwoodAuthor" target="_blank" rel="noopener noreferrer" data-follow-channel="youtube">
+                        <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+                        <span class="channel-platform" data-i18n="follow.platform.youtube">YouTube</span>
+                        <span class="channel-rule" aria-hidden="true"></span>
+                        <span class="channel-desc" data-i18n="follow.youtube">Book trailers, author updates, and dark romance content</span>
                         <span class="channel-arrow" aria-hidden="true">→</span>
                     </a>
 
@@ -591,7 +612,7 @@
         </section>
 
         <!-- ============================================================
-             CLOSING SIGNUP (Hebrew only — shown via locales.json)
+             CLOSING SIGNUP (shown per locale via locales.json)
         ============================================================ -->
         <section class="closing-signup-section content-section" id="closing-signup" aria-labelledby="closing-signup-heading" hidden aria-hidden="true">
             <div class="closing-signup-inner">
@@ -662,11 +683,16 @@
             <p class="footer-name" data-i18n="brand.name">Lark Elwood</p>
             <p class="footer-social-label">@larkelwood</p>
             <nav class="social-links" aria-label="Social media">
-                <a class="social-link" href="https://www.instagram.com/larkelwood" target="_blank" rel="noopener noreferrer" data-follow-channel="instagram" data-i18n-attr="aria-label:follow.platform.instagram" aria-label="Instagram">
+                <a class="social-link" href="https://www.instagram.com/larkelwoodauthor/" target="_blank" rel="noopener noreferrer" data-follow-channel="instagram" data-i18n-attr="aria-label:follow.platform.instagram" aria-label="Instagram">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                         <circle cx="12" cy="12" r="4"/>
                         <circle cx="17.5" cy="6.5" r="1.2" stroke="none" fill="currentColor"/>
+                    </svg>
+                </a>
+                <a class="social-link social-link--youtube" href="https://www.youtube.com/@LarkElwoodAuthor" target="_blank" rel="noopener noreferrer" data-follow-channel="youtube" data-i18n-attr="aria-label:follow.platform.youtube" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none;">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                     </svg>
                 </a>
                 <a class="social-link social-link--pinterest" href="https://www.pinterest.com/larkelwood" target="_blank" rel="noopener noreferrer" data-follow-channel="pinterest" data-i18n-attr="aria-label:follow.platform.pinterest" aria-label="Pinterest">
@@ -696,23 +722,20 @@
                     </svg>
                 </a>
             </nav>
-            <p class="footer-text" data-i18n-html="footer.text">Official author website &nbsp;&middot;&nbsp; Dark romance novel <em>Independent</em> &nbsp;&middot;&nbsp; <a href="/blog/">Dark romance journal</a> &nbsp;&middot;&nbsp; <a href="/feed.xml">RSS</a> &nbsp;&middot;&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;&middot;&nbsp; All content &copy; Lark Elwood</p>
+            <p class="footer-text" data-i18n-html="footer.text">Official author website &nbsp;&middot;&nbsp; Dark romance novel <em>Independent</em> &nbsp;&middot;&nbsp; <a href="/blog/">Dark romance journal</a> &nbsp;&middot;&nbsp; <a href="/feed.xml">RSS</a> &nbsp;&middot;&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;&middot;&nbsp; <a href="/terms.html">Terms</a> &nbsp;&middot;&nbsp; All content &copy; Lark Elwood</p>
         </div>
     </footer>
 
-    <script src="/js/i18n.js"></script>
-    <script src="/js/cookie-consent.js"></script>
-    <script src="/js/tiktok-pixel.js"></script>
-    <script src="/js/meta-pixel.js"></script>
-    <script src="/js/meta-capi-client.js"></script>
-    <script src="/js/scroll.js"></script>
-    <script src="/js/hero-form.js"></script>
-    <script src="/js/faq.js"></script>
-
-    <!-- Three.js (required by smoke.js) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Atmospheric blue smoke overlay -->
-    <script src="/js/smoke.js"></script>
+    <script src="/js/i18n.js" defer></script>
+    <script src="/js/cookie-consent.js" defer></script>
+    <script src="/js/tiktok-pixel.js" defer></script>
+    <script src="/js/meta-pixel.js" defer></script>
+    <script src="/js/meta-capi-client.js" defer></script>
+    <script src="/js/scroll.js" defer></script>
+    <script src="/js/hero-form.js" defer></script>
+    <script src="/js/faq.js" defer></script>
+    <script src="/js/arc-tally.js" defer></script>
+    <script src="/js/smoke-loader.js" defer></script>
 
 </body>
 </html>
