@@ -91,7 +91,7 @@
         var book = {
             '@type': 'Book',
             '@id': 'https://larkelwood.com/#book',
-            name: 'Independent',
+            name: 'No Favors',
             author: { '@id': 'https://larkelwood.com/#author' },
             genre: ['Dark Romance'],
         };
@@ -151,7 +151,7 @@
             (post.seoDescription && String(post.seoDescription).trim()) ||
             (post.seoSnippet && String(post.seoSnippet).trim()) ||
             (post.excerpt && String(post.excerpt).trim()) ||
-            'Dark romance journal entry by Lark Elwood, author of Independent.';
+            'Dark romance journal entry by Lark Elwood, author of No Favors.';
         var snippet = post.seoSnippet && String(post.seoSnippet).trim();
         var pageUrl = window.location.href.split('#')[0];
         var titleForOg = post.seoTitle || post.title || 'Lark Elwood — dark romance reading lists';
@@ -159,7 +159,7 @@
         var keywords =
             kwArr.length > 0
                 ? kwArr.join(', ')
-                : 'dark romance, Lark Elwood, Independent novel, morally grey hero';
+                : 'dark romance, Lark Elwood, No Favors novel, morally grey hero';
         var noindex = post.noindex === true;
         var robots = noindex
             ? 'noindex, nofollow'

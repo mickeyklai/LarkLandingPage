@@ -35,7 +35,7 @@ export const post = defineType({
       name: 'excerpt',
       title: 'Excerpt',
       description:
-        'Teaser shown on cards and feeds. List-style posts work best (~140 chars): hint the hook + vibe + Independent bridge.',
+        'Teaser shown on cards and feeds. List-style posts work best (~140 chars): hint the hook + vibe + No Favors bridge.',
       type: 'text',
       rows: 4,
       group: 'content',
@@ -88,7 +88,7 @@ export const post = defineType({
       name: 'keywords',
       title: 'SEO keywords / tags',
       description:
-        'Topical tags that surface in <meta name="keywords">, OG article:tag, and JSON-LD. Example: dark romance cupcakes, dark romance dessert, gothic baking, Lark Elwood, Independent novel.',
+        'Topical tags that surface in <meta name="keywords">, OG article:tag, and JSON-LD. Example: dark romance cupcakes, dark romance dessert, gothic baking, Lark Elwood, No Favors novel.',
       type: 'array',
       group: 'seo',
       of: [{ type: 'string' }],

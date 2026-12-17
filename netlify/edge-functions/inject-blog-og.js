@@ -118,7 +118,7 @@ function aboutEntities(meta) {
         {
             '@type': 'Book',
             '@id': `${SITE_ORIGIN}/#book`,
-            name: 'Independent',
+            name: 'No Favors',
             author: { '@id': `${SITE_ORIGIN}/#author` },
             genre: ['Dark Romance'],
         },
@@ -142,7 +142,7 @@ function buildArticleJsonLd(meta, canonicalUrl, ogUrl) {
         (meta.seoDescription && String(meta.seoDescription).trim()) ||
         (meta.seoSnippet && String(meta.seoSnippet).trim()) ||
         (meta.excerpt && String(meta.excerpt).trim()) ||
-        'Dark romance journal entry from Lark Elwood, author of Independent.';
+        'Dark romance journal entry from Lark Elwood, author of No Favors.';
     const snippet = (meta.seoSnippet && String(meta.seoSnippet).trim()) || '';
     const kwList = mergedKeywordList(meta);
 
@@ -228,7 +228,7 @@ function injectHead(html, meta, canonicalUrl) {
         (meta.seoDescription && String(meta.seoDescription).trim()) ||
         (meta.seoSnippet && String(meta.seoSnippet).trim()) ||
         (meta.excerpt && String(meta.excerpt).trim()) ||
-        'Dark romance journal entry by Lark Elwood, author of Independent.'
+        'Dark romance journal entry by Lark Elwood, author of No Favors.'
     ).slice(0, 320);
     const ogUrl = meta.ogUrl ? ogImageUrl(meta.ogUrl) : '';
     const ogAlt = meta.ogAlt || meta.title || 'Lark Elwood — dark romance';
@@ -240,7 +240,7 @@ function injectHead(html, meta, canonicalUrl) {
         : 'index, follow, max-image-preview:large, max-snippet:-1';
     let keywordsArr = mergedKeywordList(meta);
     if (!keywordsArr.length) {
-        keywordsArr = ['dark romance', 'Lark Elwood', 'Independent novel', 'morally grey hero'];
+        keywordsArr = ['dark romance', 'Lark Elwood', 'No Favors novel', 'morally grey hero'];
     }
     const keywords = keywordsArr.join(', ');
 

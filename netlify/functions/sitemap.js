@@ -84,7 +84,7 @@ function imageEntry(post) {
     const caption =
         post.imageAlt ||
         post.title ||
-        'Dark romance mood — Lark Elwood, Independent';
+        'Dark romance mood — Lark Elwood, No Favors';
     return (
         '    <image:image>\n' +
         `      <image:loc>${escapeXml(url)}</image:loc>\n` +

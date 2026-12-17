@@ -24,12 +24,12 @@
 
 [[redirects]]
   from = "/he"
-  to = "/index.html"
+  to = "/he/index.html"
   status = 200
 
 [[redirects]]
   from = "/he/"
-  to = "/index.html"
+  to = "/he/index.html"
   status = 200
 
 [[redirects]]
@@ -55,11 +55,6 @@
 [[redirects]]
   from = "/he/terms.html"
   to = "/terms.html"
-  status = 200
-
-[[redirects]]
-  from = "/he/tiktok-callback.html"
-  to = "/tiktok-callback.html"
   status = 200
 
 # LOCALE_REDIRECTS_END

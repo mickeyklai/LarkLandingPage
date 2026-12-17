@@ -1,31 +1,15 @@
 (function () {
-    /* Tight gap under measured sticky header (JS positions targets; avoid large fudge or you get empty space). */
-    var HEADER_PAD_PX = 6;
-    /* Avoid duplicate scroll when we set location.hash; skip History API on file: (Chrome security / embedded preview). */
+    var HEADER_PAD_PX = 8;
     var skipHashchangeScroll = false;
 
-    function isMobileViewport() {
-        return window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-    }
-
     function getScrollY() {
-        return (
-            window.scrollY ||
-            window.pageYOffset ||
-            document.documentElement.scrollTop ||
-            document.body.scrollTop ||
-            0
-        );
+        return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
     }
 
     function setScrollTop(y) {
         y = Math.max(0, Math.round(y));
-        try {
-            window.scrollTo({ top: y, left: 0, behavior: 'auto' });
-        } catch (err) {
-            window.scrollTo(0, y);
-        }
-        if (document.documentElement) document.documentElement.scrollTop = y;
+        window.scrollTo({ top: y, left: 0, behavior: 'auto' });
+        document.documentElement.scrollTop = y;
         if (document.body) document.body.scrollTop = y;
     }
 
@@ -39,82 +23,81 @@
         if (!id) return false;
         var target = document.getElementById(id);
         if (!target) return false;
-        var scrollTarget = target.querySelector('.section-kicker') || target;
-        var top = scrollTarget.getBoundingClientRect().top + getScrollY() - headerScrollPadding();
-        if (top < 0) top = 0;
-        var allowSmooth =
-            behavior === 'smooth' &&
-            window.matchMedia &&
-            !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (allowSmooth) {
-            window.scrollTo({ top: top, left: 0, behavior: 'smooth' });
+        var top = target.getBoundingClientRect().top + getScrollY() - headerScrollPadding();
+        if (behavior === 'smooth' && window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'smooth' });
         } else {
             setScrollTop(top);
         }
         return true;
     }
 
-    /* Re-correct scroll position after mobile URL bar shows/hides (svh layout shift safety net). */
-    function scheduleScrollRefinements(id) {
-        if (!isMobileViewport() || !id) return;
-        var debounceTimer;
-        var cleanup = function () {
-            clearTimeout(debounceTimer);
-            window.removeEventListener('resize', onResize);
-        };
-        var onResize = function () {
-            /* Debounce: wait 80ms after the last resize fires so the URL bar animation has settled. */
-            clearTimeout(debounceTimer);
-            debounceTimer = window.setTimeout(function () {
-                cleanup();
-                scrollToAnchorId(id, 'auto');
-            }, 80);
-        };
-        window.addEventListener('resize', onResize, { passive: true });
-        /* Absolute fallback if no resize fires at all. */
-        window.setTimeout(function () {
-            cleanup();
-            scrollToAnchorId(id, 'auto');
-        }, 500);
-    }
-
     function setFragmentInUrl(id) {
         var hash = '#' + encodeURIComponent(id);
         if (location.hash === hash) return;
-
-        /* Briefly remove the element's id so the browser cannot auto-scroll to it
-           when we update the URL (pushState/hashchange both trigger anchor scroll in
-           some browsers). The id is restored in the next animation frame — invisible
-           to the user but fast enough to prevent any browser-initiated scroll. */
-        var el = document.getElementById(id);
-        if (el) el.removeAttribute('id');
-
         skipHashchangeScroll = true;
-        try {
-            if (history.pushState) {
-                history.pushState(null, '', hash);
-            } else {
-                location.hash = hash;
-            }
-        } catch (err) {
+        if (history.pushState) {
+            history.pushState(null, '', hash);
+        } else {
             location.hash = hash;
         }
+    }
 
-        if (el) requestAnimationFrame(function () { el.id = id; });
+    function closeMobileNav() {
+        var nav = document.getElementById('siteNav');
+        var toggle = document.getElementById('menuToggle');
+        if (!nav || !toggle) return;
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
     }
 
     function onSamePageAnchorClick(e) {
         var a = e.target.closest && e.target.closest('a[href^="#"]');
         if (!a) return;
-        if (e.button !== 0 && e.button !== undefined) return;
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var href = a.getAttribute('href');
         if (!href || href === '#') return;
         var id = decodeURIComponent(href.slice(1));
-        if (!id || !document.getElementById(id)) return;
+        if (!document.getElementById(id)) return;
         e.preventDefault();
-        scrollToAnchorId(id, 'auto');
+        closeMobileNav();
+        scrollToAnchorId(id, 'smooth');
         setFragmentInUrl(id);
+    }
+
+    function initNavToggle() {
+        var toggle = document.getElementById('menuToggle');
+        var nav = document.getElementById('siteNav');
+        if (!toggle || !nav) return;
+
+        toggle.addEventListener('click', function () {
+            var open = nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!nav.classList.contains('is-open')) return;
+            if (nav.contains(e.target) || toggle.contains(e.target)) return;
+            closeMobileNav();
+        });
+    }
+
+    function initReveal() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.documentElement.classList.add('motion-enabled');
+        var items = document.querySelectorAll('.reveal');
+        if (!items.length || !('IntersectionObserver' in window)) {
+            items.forEach(function (item) { item.classList.add('is-visible'); });
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+        items.forEach(function (item) { observer.observe(item); });
     }
 
     document.addEventListener('click', onSamePageAnchorClick, false);
@@ -124,77 +107,29 @@
             skipHashchangeScroll = false;
             return;
         }
-        var id = (location.hash || '').slice(1);
-        if (!id) return;
-        id = decodeURIComponent(id);
-        scrollToAnchorId(id, 'auto');
-        scheduleScrollRefinements(id);
-    });
-
-    window.addEventListener('popstate', function () {
-        var id = (location.hash || '').slice(1);
-        if (!id) {
-            setScrollTop(0);
-            return;
-        }
-        id = decodeURIComponent(id);
-        scrollToAnchorId(id, 'auto');
-        scheduleScrollRefinements(id);
+        var id = decodeURIComponent((location.hash || '').slice(1));
+        if (id) scrollToAnchorId(id, 'auto');
     });
 
     function runInitialHashScroll() {
-        var id = (location.hash || '').slice(1);
+        var id = decodeURIComponent((location.hash || '').slice(1));
         if (!id) return;
-        id = decodeURIComponent(id);
-        function go() {
-            scrollToAnchorId(id, 'auto');
-            scheduleScrollRefinements(id);
-        }
         requestAnimationFrame(function () {
-            requestAnimationFrame(go);
+            requestAnimationFrame(function () {
+                scrollToAnchorId(id, 'auto');
+            });
         });
-        window.addEventListener('load', go, { once: true });
+    }
+
+    function init() {
+        initNavToggle();
+        initReveal();
+        runInitialHashScroll();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', runInitialHashScroll);
+        document.addEventListener('DOMContentLoaded', init, { once: true });
     } else {
-        runInitialHashScroll();
+        init();
     }
-})();
-
-/* ----------------------------------------------------------------
-   Hero parallax
-   Smoke layer: 0.5x scroll speed (appears to float in background)
-   Eye layer:   1x  scroll speed (natural — no extra transform)
-   Disabled for users who prefer reduced motion.
----------------------------------------------------------------- */
-(function () {
-    if (
-        window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) return;
-
-    var smoke = document.querySelector('.hero-smoke');
-    if (!smoke) return;
-
-    var ticking = false;
-    var lastY   = 0;
-
-    function applyParallax() {
-        /* Smoke is centred on the eye via translateX(-50%) translateY(-50%).
-           The extra translateY term pushes it down as page scrolls up,
-           making it drift at 0.5x speed relative to the eye layer. */
-        var offset = (lastY * 0.5);
-        smoke.style.transform = 'translateX(-50%) translateY(calc(-50% + ' + offset + 'px))';
-        ticking = false;
-    }
-
-    window.addEventListener('scroll', function () {
-        lastY = window.scrollY || window.pageYOffset || 0;
-        if (!ticking) {
-            requestAnimationFrame(applyParallax);
-            ticking = true;
-        }
-    }, { passive: true });
 })();

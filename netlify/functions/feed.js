@@ -125,7 +125,7 @@ exports.handler = async function handler(event) {
         '    <title>Lark Elwood — Five-Book Dark Romance Lists</title>',
         `    <link>${escapeXml(SITE_ORIGIN + '/blog/')}</link>`,
         `    <atom:link href="${escapeXml(SITE_ORIGIN + '/feed.xml')}" rel="self" type="application/rss+xml" />`,
-        '    <description>Official five-book dark romance reading lists by Lark Elwood, author of Independent. Real comps per trope, spicy obsession energy, bridges for readers bingeing morally grey villains.</description>',
+        '    <description>Official five-book dark romance reading lists by Lark Elwood, author of No Favors. Real comps per trope, spicy obsession energy, bridges for readers bingeing morally grey villains.</description>',
         '    <language>en-us</language>',
         '    <copyright>© Lark Elwood</copyright>',
         '    <category>Dark Romance</category>',

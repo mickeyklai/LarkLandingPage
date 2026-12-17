@@ -39,7 +39,16 @@ if (!html.includes(metaMarker)) {
     process.exit(1);
 }
 
-html = html.split(tiktokMarker).join(tiktokId);
-html = html.split(metaMarker).join(metaId);
+// Keep placeholders when env vars are unset so local builds stay reversible.
+if (tiktokId) {
+    html = html.split(tiktokMarker).join(tiktokId);
+}
+if (metaId) {
+    html = html.split(metaMarker).join(metaId);
+}
 fs.writeFileSync(indexPath, html, 'utf8');
-console.log('inject-analytics-env: updated index.html');
+console.log(
+    'inject-analytics-env: updated index.html' +
+        (tiktokId ? ' (TikTok)' : ' (TikTok placeholder kept)') +
+        (metaId ? ' (Meta)' : ' (Meta placeholder kept)'),
+);
