@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Lark Elwood | No Favors | Links</title>
-    <meta name="description" content="Official links for dark romance author Lark Elwood. Join the mailing list, apply for ARC access, and explore the world of No Favors.">
+    <meta name="description" content="Official links for dark romance author Lark Elwood. Join the reader list, apply for the ARC team, and find No Favors, out February 26, 2027.">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#04070f">
     <link rel="canonical" href="https://larkelwood.com/links/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://larkelwood.com/links/">
@@ -26,244 +27,213 @@
     <link rel="icon" href="/assets/favicon-book-neon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600&display=swap"></noscript>
+    <link rel="preload" as="image" type="image/webp" href="/assets/no-favors-cover-600.webp">
+    <link rel="stylesheet" href="/css/no-favors.css">
     <style>
-        :root {
-            --bg: #F5F1E9;
-            --text: #202B3C;
-            --muted: rgba(32, 43, 60, 0.72);
-            --border: rgba(32, 43, 60, 0.22);
-            --border-strong: rgba(32, 43, 60, 0.38);
-            --paper: #E7DFD1;
-            --accent: #783C38;
-            --font-serif: "Cormorant Garamond", Georgia, serif;
-            --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
-
-        * { box-sizing: border-box; }
-
-        html, body {
-            margin: 0;
-            min-height: 100%;
-            background: var(--bg);
-            color: var(--text);
-        }
-
         body {
-            font-family: var(--font-sans);
-            display: flex;
-            justify-content: center;
-            padding: 1.5rem 1rem 2rem;
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                radial-gradient(70% 45% at 50% 18%, rgba(22, 119, 214, .30), transparent 70%),
+                radial-gradient(50% 40% at 50% 100%, rgba(58, 184, 255, .08), transparent 70%),
+                var(--ink);
+        }
+        body::before {
+            content: '';
+            position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background: repeating-linear-gradient(90deg, rgba(122, 170, 255, .035) 0 1px, transparent 1px 90px);
+            mask-image: radial-gradient(70% 50% at 50% 20%, #000 15%, transparent 75%);
         }
 
-        .page {
-            width: 100%;
-            max-width: 30rem;
-        }
-
-        .hero {
+        .links {
+            width: min(100% - 2.5rem, 27rem);
+            margin-inline: auto;
+            padding: clamp(1.6rem, 6vw, 3rem) 0 2.5rem;
             text-align: center;
-            padding: 0.4rem 0 1rem;
         }
 
-        .mark {
-            width: 4.75rem;
-            height: 4.75rem;
-            margin: 0 auto 1.1rem;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            display: grid;
-            place-items: center;
-            font-family: var(--font-serif);
-            font-size: 1.45rem;
+        .links-cover {
+            position: relative;
+            width: min(44%, 10.5rem);
+            margin: 0 auto 1.3rem;
         }
+        .links-cover img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .9), 0 0 0 1px rgba(122, 170, 255, .12);
+        }
+        .links-cover .cover-glow { inset: 6% -14% -6%; }
 
-        h1 {
+        .links-name {
             margin: 0;
-            font-family: var(--font-serif);
-            font-size: clamp(3rem, 12vw, 4.1rem);
-            line-height: 0.92;
+            font-family: var(--f-display);
+            font-weight: 500;
+            font-size: .82rem;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .links-hook {
+            margin: .55rem 0 0;
+            font-family: var(--f-serif);
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(1.55rem, 6.4vw, 1.9rem);
+            line-height: 1.2;
+            color: var(--white);
+        }
+        .links-release {
+            margin: .9rem 0 0;
+            font-size: .74rem;
             font-weight: 600;
-        }
-
-        .tagline {
-            margin: 1rem auto 0;
-            max-width: 22rem;
-            line-height: 1.65;
-            color: var(--muted);
-        }
-
-        .actions {
-            display: grid;
-            gap: 0.8rem;
-            margin-top: 1.8rem;
-        }
-
-        .link-button {
-            display: block;
-            width: 100%;
-            padding: 1rem 1.1rem;
-            border: 1px solid var(--border-strong);
-            color: var(--text);
-            background: transparent;
-            text-decoration: none;
-            text-align: center;
-            transition: transform 0.18s ease, background-color 0.18s ease;
-        }
-
-        .link-button:hover,
-        .link-button:focus-visible {
-            transform: translateY(-1px);
-            background: rgba(32, 43, 60, 0.04);
-            outline: none;
-        }
-
-        .link-button--primary {
-            background: var(--text);
-            color: var(--bg);
-            border-color: var(--text);
-        }
-
-        .button-title {
-            display: block;
-            font-size: 1rem;
-            line-height: 1.45;
-        }
-
-        .countdown-block {
-            margin-top: 1.8rem;
-            padding: 1.35rem;
-            border: 1px solid var(--border);
-            background: rgba(231, 223, 209, 0.45);
-        }
-
-        .countdown-label {
-            margin: 0 0 0.85rem;
-            text-align: center;
-            font-size: 0.74rem;
-            letter-spacing: 0.18em;
+            letter-spacing: .2em;
             text-transform: uppercase;
-            color: var(--muted);
+            color: var(--blue-hot);
         }
 
-        .countdown-grid {
+        .links .countdown { justify-content: center; margin-top: .8rem; }
+        .links .countdown div { min-width: 0; flex: 1; max-width: 4.6rem; }
+        .links .countdown span { font-size: 1.45rem; }
+
+        .links-signup { margin-top: 1.6rem; text-align: left; }
+        .links-signup .signup,
+        .links-signup .signup-success { max-width: none; }
+        .links-signup .hero-note { text-align: center; }
+
+        .links-list {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.5rem;
+            gap: .65rem;
+            margin: 1.8rem 0 0;
+            padding: 0;
+            list-style: none;
         }
-
-        .countdown-item {
-            border: 1px solid rgba(32, 43, 60, 0.15);
-            padding: 0.8rem 0.35rem;
-            text-align: center;
-            background: rgba(255, 255, 255, 0.35);
-        }
-
-        .countdown-value {
-            display: block;
-            font-family: var(--font-serif);
-            font-size: 1.55rem;
-            line-height: 1;
-        }
-
-        .countdown-unit {
-            display: block;
-            margin-top: 0.35rem;
-            font-size: 0.64rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        .socials {
+        .links-list a {
             display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 1.8rem;
-        }
-
-        .social-link {
-            min-height: 44px;
-            display: inline-flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: rgba(11, 20, 48, .55);
+            color: var(--white);
+            text-decoration: none;
+            text-align: left;
+            font-weight: 500;
+            transition: border-color .2s, background-color .2s, transform .2s;
+        }
+        .links-list a:hover {
+            border-color: rgba(58, 184, 255, .5);
+            background: rgba(18, 32, 74, .7);
+            transform: translateY(-1px);
+        }
+        .links-list small {
+            display: block;
+            margin-top: .1rem;
+            font-size: .8rem;
+            font-weight: 400;
+            color: var(--muted);
+        }
+        .links-list .arrow { color: var(--blue); flex: none; }
+
+        .links-socials {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .4rem 1.4rem;
+            margin-top: 2rem;
+        }
+        .links-socials a {
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
             color: var(--text);
             text-decoration: none;
         }
+        .links-socials a:hover { color: var(--blue-hot); }
 
-        footer {
-            margin-top: 1.8rem;
-            text-align: center;
+        .links-foot {
+            margin: 2rem 0 0;
+            font-size: .75rem;
             color: var(--muted);
-            font-size: 0.84rem;
         }
-
-        @media (max-width: 380px) {
-            .countdown-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
+        .links-foot a { color: var(--muted); }
     </style>
 </head>
 <body>
-    <main class="page">
-        <section aria-label="Lark Elwood links">
-            <div class="hero">
-                <div class="mark" aria-hidden="true">LE</div>
-                <h1>Lark Elwood</h1>
-                <p class="tagline">Dark romance author. Creator of complicated characters and questionable fictional men.</p>
-            </div>
+    <main class="links">
+        <div class="links-cover">
+            <div class="cover-glow" aria-hidden="true"></div>
+            <picture>
+                <source type="image/webp" srcset="/assets/no-favors-cover-600.webp">
+                <img src="/assets/no-favors-cover-600.jpg" alt="No Favors by Lark Elwood: the book cover." width="600" height="900" fetchpriority="high">
+            </picture>
+        </div>
 
-            <div class="countdown-block" data-countdown-target="2027-02-26T00:00:00">
-                <p class="countdown-label">Countdown to release</p>
-                <div class="countdown-grid" aria-label="Release countdown">
-                    <div class="countdown-item">
-                        <span class="countdown-value" data-countdown-value="days">0</span>
-                        <span class="countdown-unit">Days</span>
-                    </div>
-                    <div class="countdown-item">
-                        <span class="countdown-value" data-countdown-value="hours">00</span>
-                        <span class="countdown-unit">Hours</span>
-                    </div>
-                    <div class="countdown-item">
-                        <span class="countdown-value" data-countdown-value="minutes">00</span>
-                        <span class="countdown-unit">Minutes</span>
-                    </div>
-                    <div class="countdown-item">
-                        <span class="countdown-value" data-countdown-value="seconds">00</span>
-                        <span class="countdown-unit">Seconds</span>
-                    </div>
-                </div>
-            </div>
+        <h1 class="links-name">Lark Elwood</h1>
+        <p class="links-hook">I wasn&rsquo;t his type. I was his&nbsp;target.</p>
 
-            <div class="actions">
-                <a class="link-button link-button--primary" href="/#closing-signup">
-                    <span class="button-title">Get notified when <em>No Favors</em> releases</span>
-                </a>
-                <a class="link-button" href="/#the-book">
-                    <span class="button-title">Discover <em>No Favors</em></span>
-                </a>
-                <a class="link-button" href="/#arc">
-                    <span class="button-title">Apply to become an ARC reader</span>
-                </a>
-                <a class="link-button" href="/#about">
-                    <span class="button-title">Meet the author</span>
-                </a>
-                <a class="link-button" href="/">
-                    <span class="button-title">Visit my website</span>
-                </a>
+        <div data-countdown-target="2027-02-26T00:00:00">
+            <p class="links-release">No Favors &middot; Out February 26, 2027</p>
+            <div class="countdown" aria-label="Countdown to release">
+                <div><span data-countdown-value="days">0</span><small>days</small></div>
+                <div><span data-countdown-value="hours">00</span><small>hrs</small></div>
+                <div><span data-countdown-value="minutes">00</span><small>min</small></div>
+                <div><span data-countdown-value="seconds">00</span><small>sec</small></div>
             </div>
+        </div>
 
-            <div class="socials" aria-label="Social links">
-                <a class="social-link" href="https://www.tiktok.com/@larkelwood" target="_blank" rel="noopener noreferrer">TikTok</a>
-                <a class="social-link" href="https://www.goodreads.com/larkelwood" target="_blank" rel="noopener noreferrer">Goodreads</a>
-                <a class="social-link" href="https://x.com/larkelwood" target="_blank" rel="noopener noreferrer">X</a>
+        <div class="links-signup">
+            <form class="signup signup--stacked" id="heroQuickForm" action="#" method="post" aria-label="Join the reader list" novalidate>
+                <label class="visually-hidden" for="quick-email">Email address</label>
+                <input type="email" id="quick-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="Your email">
+                <button type="submit" id="heroQuickSubmit">Get the release day link</button>
+            </form>
+            <div class="signup-success" id="heroCtaSuccess" role="status" aria-live="polite" hidden>
+                <p class="signup-success-title">You&rsquo;re on the list.</p>
+                <p>Check your spam folder so the release email doesn&rsquo;t get lost.</p>
             </div>
-        </section>
+            <p class="signup-error" id="heroCtaError" role="alert" aria-live="assertive" hidden></p>
+            <p class="hero-note">Cover reveals, teasers and the link on release day. No spam.</p>
+        </div>
 
-        <footer>&copy; Lark Elwood</footer>
+        <ul class="links-list">
+            <li><a href="/#the-book">
+                <span>Read the blurb<small>What <em>No Favors</em> is about</small></span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a></li>
+            <li><a href="/#arc">
+                <span>Join the ARC team<small>Read it early, review it honestly</small></span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a></li>
+            <li><a href="https://www.goodreads.com/larkelwood" target="_blank" rel="noopener noreferrer">
+                <span>Follow on Goodreads<small>So it shows up on your shelf</small></span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a></li>
+            <li><a href="/blog/">
+                <span>Dark romance reading lists<small>Five books a post</small></span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a></li>
+        </ul>
+
+        <nav class="links-socials" aria-label="Lark Elwood on social media">
+            <a href="https://www.tiktok.com/@larkelwood" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.youtube.com/@LarkElwoodAuthor" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://x.com/larkelwood" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="/">Website</a>
+        </nav>
+
+        <p class="links-foot">18+ &middot; &copy; Lark Elwood &middot; <a href="/privacy-policy.html">Privacy</a></p>
     </main>
-    <script src="../js/countdown.js" defer></script>
+
+    <script src="/js/cookie-consent.js" defer></script>
+    <script src="/js/countdown.js" defer></script>
+    <script src="/js/tiktok-pixel.js" defer></script>
+    <script src="/js/meta-pixel.js" defer></script>
+    <script src="/js/meta-capi-client.js" defer></script>
+    <script src="/js/hero-form.js" defer></script>
 </body>
 </html>
