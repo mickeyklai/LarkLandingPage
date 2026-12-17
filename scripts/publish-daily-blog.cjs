@@ -2,8 +2,8 @@
 /**
  * Daily blog pipeline: one published Sanity `post` per run with Portable Text body
  * and at least one image block (required by the public site). Content is oriented as Pinterest-friendly
- * "5-book" dark romance recommendation roundups: if you loved these reads you'll want Independent —
- * Lark Elwood / Independent / morally grey obsessive romance funnel.
+ * "5-book" dark romance recommendation roundups: if you loved these reads you'll want No Favors —
+ * Lark Elwood / No Favors / morally grey obsessive romance funnel.
  * Hero images: Groq supplies heroImages[3] (alt, caption, prompt each). Body embeds those three; mainImage
  * starts as hero 1, then rotates through additional images for Make/Pinterest webhooks.
  * Filenames: lark-elwood-dark-romance-blog-{slug}-mood-{1..N}.jpg
@@ -339,7 +339,7 @@ const HF_TOPIC_SCENES = {
     'dark-romance-toxic-to-tender-arcs-ranked':
         'two mugs on a windowsill, one tipped over slightly, stormy sky outside, intimate and tense',
     'which-dark-romance-trope-are-you-reading-habits':
-        'flat lay of reading accessories — bookmark, pen, worn paperback, dried rose petal — on dark velvet',
+        'flat lay of reading accessories: bookmark, pen, worn paperback, dried rose petal: on dark velvet',
     'what-kind-of-dark-romance-reader-are-you-quiz':
         'woman at a cafe table at night, book open, pen hovering over a handwritten list, moody window light',
     'five-dark-romance-heroine-refuses-to-be-victim':
@@ -430,8 +430,8 @@ function sanitizeImageCaption(s) {
 function figureCaptionFromMeta(slotCaption, postTitle) {
     const raw = sanitizeImageCaption(slotCaption);
     const fallback = postTitle
-        ? `${String(postTitle).trim()} · Lark Elwood · dark romance · Independent`
-        : 'Lark Elwood — dark romance author · Independent';
+        ? `${String(postTitle).trim()} · Lark Elwood · dark romance · No Favors`
+        : 'Lark Elwood: dark romance author · No Favors';
     return raw || fallback;
 }
 
@@ -448,8 +448,8 @@ function heroSpecForSlot(heroSpecs, idx, total, context) {
     const n = idx + 1;
     const seedTitle = String((context && context.postTitle) || '').trim();
     const seedTopic = slugToThemeTitle(String((context && context.topicSlug) || '').trim());
-    const altBase = String(base.imageAlt || `Lark Elwood dark romance · Independent mood`).replace(/\(\d+\s+of\s+\d+\)$/i, '').trim();
-    const capBase = String(base.imageCaption || `Lark Elwood · Independent · mood`).trim();
+    const altBase = String(base.imageAlt || `Lark Elwood dark romance · No Favors mood`).replace(/\(\d+\s+of\s+\d+\)$/i, '').trim();
+    const capBase = String(base.imageCaption || `Lark Elwood · No Favors · mood`).trim();
     const promptBase = String(base.imagePrompt || '').trim();
     const cycle = Math.floor(idx / heroSpecs.length);
     const anchor = [seedTitle, seedTopic].filter(Boolean).join(' | ');
@@ -627,7 +627,7 @@ function normalizeHeroImages(parsed, title) {
             .trim()
             .slice(0, 200);
         const ic = sanitizeImageCaption(
-            item.imageCaption || `${t} · Lark Elwood · dark romance · Independent · mood ${idx + 1}`,
+            item.imageCaption || `${t} · Lark Elwood · dark romance · No Favors · mood ${idx + 1}`,
         );
         return {
             imagePrompt:
@@ -635,7 +635,7 @@ function normalizeHeroImages(parsed, title) {
                 'velvet darkness, guttering candle, rain-streaked gothic window, ink and sealed letter, a couple with natural faces and full figures, sensual body language, five fingers on each visible hand',
             imageAlt:
                 ia ||
-                `${t} — Lark Elwood dark romance · Independent mood (${idx + 1} of 3)`,
+                `${t}: Lark Elwood dark romance · No Favors mood (${idx + 1} of 3)`,
             imageCaption: ic || `${t} · mood ${idx + 1} · Lark Elwood`,
         };
     });
@@ -643,16 +643,16 @@ function normalizeHeroImages(parsed, title) {
 
 async function generateCopy({ runDate, topicSlug, stub }) {
     if (stub) {
-        const t = `Five dark romance reads — stub ${runDate}`;
+        const t = `Five dark romance reads: stub ${runDate}`;
         return {
             title: t,
             excerpt:
-                'Stub roundup: five dark romance books for readers obsessed with morally grey obsession—then Independent by Lark Elwood.',
-            seoTitle: '5 Dark Romance Books — Stub Roundup',
+                'Stub roundup: five dark romance books for readers obsessed with morally grey obsession, then No Favors by Lark Elwood.',
+            seoTitle: '5 Dark Romance Books: Stub Roundup',
             seoDescription:
                 'Stub SEO: five dark romance book picks themed for Pinterest + reader discovery. Replace with Groq.',
             seoSnippet:
-                'Stub: five morally grey obsessive dark romance picks for your TBR—from Lark Elwood, author of Independent.',
+                'Stub: five morally grey obsessive dark romance picks for your TBR, from Lark Elwood, author of No Favors.',
             focusKeyword: 'dark romance book recommendations',
             targetTrope: 'dark romance roundup',
             relatedAuthorsBooks: [
@@ -673,27 +673,27 @@ async function generateCopy({ runDate, topicSlug, stub }) {
             ],
             paragraphs: [
                 'This is stub copy for --stub dry runs only. Live posts come from Groq as “five-books” roundup posts for Lark Elwood.',
-                'In production, paragraphs two and three would spotlight paired picks—always real published novels named by title and author for reader trust.',
-                'Mid-roundup pacing keeps energy high: visceral vibes, morally grey sparks, obsessive tension—all without spoilers.',
-                'Near the landing, Independent appears as “if you tore through today’s pile, Independent was written with you in mind.” Editorial comparison tone only.',
+                'In production, paragraphs two and three would spotlight paired picks, always real published novels named by title and author for reader trust.',
+                'Mid-roundup pacing keeps energy high: visceral vibes, morally grey sparks, obsessive tension, all without spoilers.',
+                'Near the landing, No Favors appears as “if you tore through today’s pile, No Favors was written with you in mind.” Editorial comparison tone only.',
                 'One more thematic beat reinforcing the roundup angle from the seeded topic slug before the scripted reader-list CTA line.',
-                'Closing thematic beat—the pipeline appends a linked reader-list CTA separately; never paste raw URLs in paragraphs.',
+                'Closing thematic beat, the pipeline appends a linked reader-list CTA separately; never paste raw URLs in paragraphs.',
             ],
             heroImages: [
                 {
-                    imageAlt: 'Candlelit reading nook — Lark Elwood dark romance book list · Independent (1 of 3)',
-                    imageCaption: 'Stacks, shadows, obsessive reads · Lark Elwood · Independent',
+                    imageAlt: 'Candlelit reading nook: Lark Elwood dark romance book list · No Favors (1 of 3)',
+                    imageCaption: 'Stacks, shadows, obsessive reads · Lark Elwood · No Favors',
                     imagePrompt:
                         'floor-to-ceiling leather bookshelves, steaming mug beside anonymous stacked hardcovers with worn spines unreadable typography, brass reading lamp, reader with visible natural face in cozy chair, manicured hand with exactly five fingers on top book, storm teal sky through loft window moody noir palette',
                 },
                 {
-                    imageAlt: 'Gothic bedside book stack mood — Lark Elwood dark romance (2 of 3)',
-                    imageCaption: 'Rain night and paperbacks · Lark Elwood Independent energy',
+                    imageAlt: 'Gothic bedside book stack mood: Lark Elwood dark romance (2 of 3)',
+                    imageCaption: 'Rain night and paperbacks · Lark Elwood No Favors energy',
                     imagePrompt:
                         "lace-trim robe sleeve, bedside table overflowing with paperback blocks with blurred generic spines never legible branded covers, bedside candle dripping wax, muted burgundy duvet, woman's natural face cropped soft focus reading with five fingers on page gutter",
                 },
                 {
-                    imageAlt: 'Writer desk journaling TBR pile — Lark Elwood (3 of 3)',
+                    imageAlt: 'Writer desk journaling TBR pile: Lark Elwood (3 of 3)',
                     imageCaption: 'Ink, annotations, obsessive TBR energy · Lark Elwood',
                     imagePrompt:
                         "antique mahogany desk cluttered with handwritten reading notes, annotated sticky tabs, feather quill resting on open planner, blurred neutral book stacks framing frame edges, teal candle smoke ribbon, woman's natural face pondering list with five fingers on pen posture",
@@ -711,54 +711,54 @@ async function generateCopy({ runDate, topicSlug, stub }) {
     const themeHuman = slugToThemeTitle(topicSlug);
     const siteOrigin = blogPublicUrl();
     const newsletterUrl = readerListCtaUrl();
-    const prompt = `You are Lark Elwood, author of the dark romance novel Independent. You publish READING LISTS for larkelwood.com: Pinterest-friendly "five dark romance books" roundups for readers who binge morally grey, obsessive, high-stakes romance. Every post compares the genre to your debut novel Independent with a warm "if you crushed this stack, you'll want Independent next" bridge—editorial comparison ONLY, never imply another author endorses you.
+    const prompt = `You are Lark Elwood, author of the dark romance novel No Favors (a dark bully romance set around Grayson Prep: dark academia, a morally grey, obsessive and possessive hero, explicit, for readers 18+, out February 26, 2027). You publish READING LISTS for larkelwood.com: Pinterest-friendly "five dark romance books" roundups for readers who binge morally grey, obsessive, high-stakes romance. Every post compares the genre to your debut novel No Favors with a warm "if you crushed this stack, you'll want No Favors next" bridge, editorial comparison ONLY, never imply another author endorses you.
 
 Your output is consumed by strict automation: invalid JSON, fewer than 6 paragraphs, or fewer than 3 heroImages objects will be rejected. Count before you answer.
 
-Site & newsletter (context only—do NOT paste URLs in paragraphs):
+Site & newsletter (context only, do NOT paste URLs in paragraphs):
 - Public site home: ${siteOrigin}
 - Reader list / newsletter lives on the homepage (release news, ARC crumbs, extras).
-- Do not include ${newsletterUrl} or any raw https:// string in "paragraphs". A signup link is appended automatically. End with invitation to stay close—still no URLs.
+- Do not include ${newsletterUrl} or any raw https:// string in "paragraphs". A signup link is appended automatically. End with invitation to stay close, still no URLs.
 
 Post format (every post):
 - **Title** must read like a listicle: include the number FIVE and the angle (e.g. "Five Dark Romance Reads If You Crave Morally Grey Obsession" or "Five Spicy Enemies-to-Lovers Dark Romances for Your TBR").
 - **Paragraphs (≥6 prose blocks, no bullets, no HTML)** follow this arc:
-  • Paragraph 1 — Hook: name the trope/mood from seed theme "${themeHuman}" in reader language; promise exactly five picks and who this list is for (adult readers, dark romance comfort zone).
-  • Paragraphs 2–3 — Spotlight the first two books: each must name **real published title + author** plus 2–4 sentences on vibe/heat/trope without plot spoilers; keep tone excited and trustworthy.
-  • Paragraphs 4–5 — Spotlight the next three books (you may pair two in one paragraph then one solo, or split logically) so all **five** picks are covered with **title + author** when first mentioned.
-  • Paragraph 6 — Bridge from the whole list to **Independent** by Lark Elwood: who will love it based on THIS list; one clear line that it is your debut; NO comparing quality or "better than"—affinity only. Close with emotional pull toward your reader community/newsletter idea (no URL).
+  • Paragraph 1: Hook: name the trope/mood from seed theme "${themeHuman}" in reader language; promise exactly five picks and who this list is for (adult readers, dark romance comfort zone).
+  • Paragraphs 2 to 3: Spotlight the first two books: each must name **real published title + author** plus 2 to 4 sentences on vibe/heat/trope without plot spoilers; keep tone excited and trustworthy.
+  • Paragraphs 4 to 5: Spotlight the next three books (you may pair two in one paragraph then one solo, or split logically) so all **five** picks are covered with **title + author** when first mentioned.
+  • Paragraph 6: Bridge from the whole list to **No Favors** by Lark Elwood: who will love it based on THIS list; one clear line that it is your debut; NO comparing quality or "better than", affinity only. Close with emotional pull toward your reader community/newsletter idea (no URL).
 
 Pinterest & discovery:
-- Imagery is book-list / reading-aesthetic: towering shelves, annotated TBR notes, candles, rain glass, steam mugs, moody reading nooks—not lifestyle baking or outfit-of-the-day anymore unless the seed theme explicitly ties reading to a setting.
+- Imagery is book-list / reading-aesthetic: towering shelves, annotated TBR notes, candles, rain glass, steam mugs, moody reading nooks, not lifestyle baking or outfit-of-the-day anymore unless the seed theme explicitly ties reading to a setting.
 - **Titles, excerpts, seo fields** should include long-tail reader searches: "dark romance book recommendations", "books like [famous comp]", "morally grey romance", "spicy dark romance", tropes from the seed theme.
 
-Seed theme (editorial anchor ${runDate}): "${themeHuman}" — shape the five picks and prose to match WITHOUT inventing fake books. Only recommend **real traditionally or indie published novels** you are confident exist; if unsure, substitute a different well-known verified title.
+Seed theme (editorial anchor ${runDate}): "${themeHuman}": shape the five picks and prose to match WITHOUT inventing fake books. Only recommend **real traditionally or indie published novels** you are confident exist; if unsure, substitute a different well-known verified title.
 
 SEO & comparators:
-- "relatedAuthorsBooks" MUST list the **same five** novels as in prose, each string exactly in the format "**Title by Author Full Name**" matching the order readers meet them in paragraphs 2–5.
+- "relatedAuthorsBooks" MUST list the **same five** novels as in prose, each string exactly in the format "**Title by Author Full Name**" matching the order readers meet them in paragraphs 2 to 5.
 - Mentions of comps (Rina Kent, Penelope Douglas, Ana Huang, etc.) are acceptable as **additional** context in prose or keywords, but your five picks must be named books + authors.
 
 IMAGE SAFETY (critical for Pinterest pins + IP):
-- Describe **anonymous** book stacks—worn leather spines and paper edges with **no readable cover branding, no fake reproduction of real cover art, no legible author names on spines**—or reading props (mug, journal, pen).
+- Describe **anonymous** book stacks, worn leather spines and paper edges with **no readable cover branding, no fake reproduction of real cover art, no legible author names on spines**, or reading props (mug, journal, pen).
 - When a person appears: one or two coherent humans, natural visible faces, waist-up or full context, **five fingers per hand**, no disembodied limbs.
 
 OUTPUT CONTRACT (must all be true):
-1) "paragraphs" is an array of at least 6 non-empty strings as specified above (roughly 2–5 sentences each). No numbered lists, bullets, or HTML.
+1) "paragraphs" is an array of at least 6 non-empty strings as specified above (roughly 2 to 5 sentences each). No numbered lists, bullets, or HTML.
 2) "heroImages": exactly 3 objects; keys "imageAlt", "imageCaption", "imagePrompt" (all non-empty strings).
-3) Each imagePrompt: 28–48 words; reading-nook / bookshelf / journal / storm-window mood matching the seed theme; obey IMAGE SAFETY rules.
-4) Images 1–3: clearly different scenes (shelf vs bedside vs desk vs window) not near-duplicates.
-5) imageAlt ≤200 chars — include Lark Elwood + dark romance + Independent when natural. imageCaption ≤220 chars Pinterest-friendly. No vendor/tool/AI/stock language in user-facing strings.
-6) Last paragraph: bridge to Independent + reader community; no http, no raw domain.
-7) "title" — listicle style with FIVE picks + trope hook.
-8) "excerpt" — 1–2 sentences; tease the list + hint Independent for fans of this trope.
+3) Each imagePrompt: 28 to 48 words; reading-nook / bookshelf / journal / storm-window mood matching the seed theme; obey IMAGE SAFETY rules.
+4) Images 1 to 3: clearly different scenes (shelf vs bedside vs desk vs window) not near-duplicates.
+5) imageAlt ≤200 chars: include Lark Elwood + dark romance + No Favors when natural. imageCaption ≤220 chars Pinterest-friendly. No vendor/tool/AI/stock language in user-facing strings.
+6) Last paragraph: bridge to No Favors + reader community; no http, no raw domain.
+7) "title": listicle style with FIVE picks + trope hook.
+8) "excerpt": 1 to 2 sentences; tease the list + hint No Favors for fans of this trope.
 9) "seoTitle" ≤62 chars; front-load search intent (e.g. "Five Enemies-to-Lovers Dark Romances").
-10) "seoDescription" 145–165 chars; mention five picks + morally grey / dark romance + Independent softly.
-11) "seoSnippet" ≤200 chars single sentence for AI answers; must say "five books" or "five reads" + trope + Lark Elwood / Independent once.
-12) "keywords": 7–12 lowercase tags (tropes + "dark romance recommendations" + comps + "Independent novel" + "Lark Elwood"). No hashtags.
+10) "seoDescription" 145 to 165 chars; mention five picks + morally grey / dark romance + No Favors softly.
+11) "seoSnippet" ≤200 chars single sentence for AI answers; must say "five books" or "five reads" + trope + Lark Elwood / No Favors once.
+12) "keywords": 7 to 12 lowercase tags (tropes + "dark romance recommendations" + comps + "No Favors novel" + "Lark Elwood"). No hashtags.
 13) "focusKeyword": one phrase (e.g. "dark romance book recommendations enemies to lovers").
 14) "targetTrope": ONE label ≤60 chars distilled from the seed theme (e.g. "enemies to lovers", "mafia dark romance", "spicy possessive hero").
 15) "relatedAuthorsBooks": array of exactly 5 strings "**Title by Author**" for the five spotlighted novels (must align with body copy).
-16) HUMAN VOICE: never use em dashes or en dashes (— or –) in any string; use periods, commas or "to" instead. Write like a real reader texting a friend: plain words, varied sentence length. Avoid stock AI phrasing such as "delve", "tapestry", "buckle up", "whether you're... or...", "it's not just X, it's Y", "in a world where", "unforgettable journey", "look no further", and tidy groups of three adjectives.
+16) HUMAN VOICE: never use em dashes or en dashes (,  or , ) in any string; use periods, commas or "to" instead. Write like a real reader texting a friend: plain words, varied sentence length. Avoid stock AI phrasing such as "delve", "tapestry", "buckle up", "whether you're... or...", "it's not just X, it's Y", "in a world where", "unforgettable journey", "look no further", and tidy groups of three adjectives.
 
 Return a single JSON object ONLY (no markdown, no prose outside the object). Shape and key order:
 {
@@ -774,18 +774,18 @@ Return a single JSON object ONLY (no markdown, no prose outside the object). Sha
   "paragraphs": ["…","…","…","…","…","…"],
   "heroImages": [
     {
-      "imageAlt": "Example: Storm glass and ink — Lark Elwood dark romance blog · Independent mood (1 of 3)",
-      "imageCaption": "Example: Candlelit desk, gothic rain — Lark Elwood · Independent",
+      "imageAlt": "Example: Storm glass and ink: Lark Elwood dark romance blog · No Favors mood (1 of 3)",
+      "imageCaption": "Example: Candlelit desk, gothic rain: Lark Elwood · No Favors",
       "imagePrompt": "Example: Rain hammering tall leaded windows above a clawfoot desk, guttering candle, sealed letter and black wax, velvet drape pooling on floorboards, two people with natural faces, reaching toward each other with five-finger hands"
     },
     {
-      "imageAlt": "Example: Crimson roses on marble — Lark Elwood dark romance (2 of 3)",
-      "imageCaption": "Example: Still life, obsession in objects — Lark Elwood · Independent",
+      "imageAlt": "Example: Crimson roses on marble: Lark Elwood dark romance (2 of 3)",
+      "imageCaption": "Example: Still life, obsession in objects: Lark Elwood · No Favors",
       "imagePrompt": "Example: Deep red roses on black marble beside tarnished silver and torn ribbon, single taper flame, ink smear on parchment corner, bruised-plum shadows, a woman with natural face in lace, one elegant five-finger hand on stone"
     },
     {
-      "imageAlt": "Example: Midnight library glow — dark romance reads · Lark Elwood (3 of 3)",
-      "imageCaption": "Example: Shelves and storm light — Lark Elwood",
+      "imageAlt": "Example: Midnight library glow: dark romance reads · Lark Elwood (3 of 3)",
+      "imageCaption": "Example: Shelves and storm light: Lark Elwood",
       "imagePrompt": "Example: Floor-to-ceiling leather books, one brass reading lamp pool of gold, wingback chair, reader with natural face, crossed legs, five-finger hand turning a page, thunder beyond tall windows"
     }
   ]
@@ -810,7 +810,7 @@ Replace every Example with your own original copy for this post (do not copy the
                 {
                     role: 'system',
                     content:
-                        'You are a JSON generator. Reply with one valid JSON object only—no markdown fences, no commentary. If unsure, satisfy the user message Output CONTRACT counts first.',
+                        'You are a JSON generator. Reply with one valid JSON object only, no markdown fences, no commentary. If unsure, satisfy the user message Output CONTRACT counts first.',
                 },
                 { role: 'user', content: prompt },
             ],
@@ -954,7 +954,7 @@ function readerListCtaBlock(newsletterUrl) {
         markDefs: [{ _type: 'link', _key: linkKey, href: url }],
         children: [
             { _type: 'span', marks: [], text: `${before} ` },
-            { _type: 'span', marks: ['em'], text: 'Independent' },
+            { _type: 'span', marks: ['em'], text: 'No Favors' },
             { _type: 'span', marks: [], text: '? ' },
             { _type: 'span', marks: [linkKey], text: linkLabel },
             { _type: 'span', marks: [], text: ` ${after}` },

@@ -44,7 +44,7 @@
         text.className = 'cookie-consent-text';
         text.innerHTML = msg(
             'js.cookie.text',
-            'We use cookies to improve your experience and understand how readers use this site. <a href="/privacy-policy.html">Privacy policy</a>.'
+            'This site uses cookies. <a href="/privacy-policy.html">Privacy policy</a>'
         );
 
         var btn = document.createElement('button');

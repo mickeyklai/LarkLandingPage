@@ -169,7 +169,7 @@
     },
     "cookie": {
       "aria": "Cookie notice",
-      "text": "We use cookies to improve your experience and understand how readers use this site. <a href=\"/privacy-policy.html\">Privacy policy</a>.",
+      "text": "This site uses cookies. <a href=\"/privacy-policy.html\">Privacy policy</a>",
       "accept": "Accept"
     },
     "blog": {
