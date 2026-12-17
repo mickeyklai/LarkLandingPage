@@ -68,7 +68,7 @@ function itemBlock(post) {
         return '';
     }
     const link = postUrl(post.slug);
-    const title = post.title || 'Lark Elwood — dark romance journal';
+    const title = post.title || 'Lark Elwood | Dark romance journal';
     const desc = post.excerpt || 'Read the latest from Lark Elwood, dark romance author.';
     const pub = rfc822(post.publishedAt || post._updatedAt);
     const img = imageUrl(post.imageUrl);
@@ -122,7 +122,7 @@ exports.handler = async function handler(event) {
         '     xmlns:media="http://search.yahoo.com/mrss/"',
         '     xmlns:dc="http://purl.org/dc/elements/1.1/">',
         '  <channel>',
-        '    <title>Lark Elwood — Five-Book Dark Romance Lists</title>',
+        '    <title>Lark Elwood's Dark Romance Reading Lists</title>',
         `    <link>${escapeXml(SITE_ORIGIN + '/blog/')}</link>`,
         `    <atom:link href="${escapeXml(SITE_ORIGIN + '/feed.xml')}" rel="self" type="application/rss+xml" />`,
         '    <description>Official five-book dark romance reading lists by Lark Elwood, author of No Favors. Real comps per trope, spicy obsession energy, bridges for readers bingeing morally grey villains.</description>',
@@ -136,7 +136,7 @@ exports.handler = async function handler(event) {
         `    <generator>larkelwood.com</generator>`,
         '    <image>',
         '      <url>https://larkelwood.com/assets/og-lark-elwood.jpg</url>',
-        '      <title>Lark Elwood — Dark Romance Reading Lists</title>',
+        '      <title>Lark Elwood's Dark Romance Reading Lists</title>',
         `      <link>${escapeXml(SITE_ORIGIN + '/blog/')}</link>`,
         '    </image>',
     ];

@@ -127,7 +127,7 @@
                     '@type': 'Thing',
                     name: name,
                     description:
-                        'Editorial genre comparison / reader discovery — Lark Elwood dark romance.',
+                        'Editorial genre comparison / reader discovery. Lark Elwood dark romance.',
                 };
             });
     }
@@ -154,7 +154,7 @@
             'Dark romance journal entry by Lark Elwood, author of No Favors.';
         var snippet = post.seoSnippet && String(post.seoSnippet).trim();
         var pageUrl = window.location.href.split('#')[0];
-        var titleForOg = post.seoTitle || post.title || 'Lark Elwood — dark romance reading lists';
+        var titleForOg = post.seoTitle || post.title || 'Lark Elwood | Dark romance reading lists';
         var kwArr = mergedKeywordStrings(post);
         var keywords =
             kwArr.length > 0

@@ -69,7 +69,7 @@ export const post = defineType({
       name: 'seoTitle',
       title: 'SEO title (override)',
       description:
-        'Optional. Overrides the <title> tag. Aim for 50–60 chars; lead with the strongest dark-romance keyword phrase. The brand suffix " — Lark Elwood (Dark Romance)" is appended automatically by the edge function.',
+        'Optional. Overrides the <title> tag. Aim for 50–60 chars; lead with the strongest dark-romance keyword phrase. The brand suffix " | Lark Elwood (Dark Romance)" is appended automatically by the edge function.',
       type: 'string',
       group: 'seo',
       validation: (Rule) => Rule.max(70),

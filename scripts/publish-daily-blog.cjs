@@ -758,6 +758,7 @@ OUTPUT CONTRACT (must all be true):
 13) "focusKeyword": one phrase (e.g. "dark romance book recommendations enemies to lovers").
 14) "targetTrope": ONE label ≤60 chars distilled from the seed theme (e.g. "enemies to lovers", "mafia dark romance", "spicy possessive hero").
 15) "relatedAuthorsBooks": array of exactly 5 strings "**Title by Author**" for the five spotlighted novels (must align with body copy).
+16) HUMAN VOICE: never use em dashes or en dashes (— or –) in any string; use periods, commas or "to" instead. Write like a real reader texting a friend: plain words, varied sentence length. Avoid stock AI phrasing such as "delve", "tapestry", "buckle up", "whether you're... or...", "it's not just X, it's Y", "in a world where", "unforgettable journey", "look no further", and tidy groups of three adjectives.
 
 Return a single JSON object ONLY (no markdown, no prose outside the object). Shape and key order:
 {
@@ -942,7 +943,7 @@ function readerListCtaBlock(newsletterUrl) {
         (process.env.BLOG_NEWSLETTER_LINK_TEXT || 'Join the reader list').trim() || 'Join the reader list';
     const before = (
         process.env.BLOG_CTA_LINE_BEFORE ||
-        'If you want the rest in your inbox—release crumbs, desk confessions, and what simmers behind '
+        'Want release news and bonus pages for'
     ).trim();
     const after = (process.env.BLOG_CTA_LINE_AFTER || 'on the homepage.').trim();
 
@@ -952,9 +953,9 @@ function readerListCtaBlock(newsletterUrl) {
         style: 'normal',
         markDefs: [{ _type: 'link', _key: linkKey, href: url }],
         children: [
-            { _type: 'span', marks: [], text: before },
+            { _type: 'span', marks: [], text: `${before} ` },
             { _type: 'span', marks: ['em'], text: 'Independent' },
-            { _type: 'span', marks: [], text: '—' },
+            { _type: 'span', marks: [], text: '? ' },
             { _type: 'span', marks: [linkKey], text: linkLabel },
             { _type: 'span', marks: [], text: ` ${after}` },
         ],

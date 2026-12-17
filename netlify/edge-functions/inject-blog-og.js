@@ -62,7 +62,7 @@ async function fetchSanityPostMeta(projectId, dataset, apiVersion, slug) {
             return null;
         }
         const data = await r.json();
-        return data.result || null;
+        return data.result ? stripDashes(data.result) : null;
     } catch (_) {
         return null;
     }
@@ -109,7 +109,7 @@ function mentionsFromRelated(meta) {
     return clean.map((name) => ({
         '@type': 'Thing',
         name,
-        description: 'Editorial genre comparison / reader discovery — Lark Elwood dark romance.',
+        description: 'Editorial genre comparison / reader discovery. Lark Elwood dark romance.',
     }));
 }
 
@@ -222,8 +222,8 @@ function injectHead(html, meta, canonicalUrl) {
         (meta.seoTitle && String(meta.seoTitle).trim()) ||
         (meta.title ? String(meta.title).trim() : '');
     const title = seoTitleRaw
-        ? `${seoTitleRaw} — Lark Elwood (Dark Romance)`
-        : 'Dark romance reading lists — Lark Elwood';
+        ? `${seoTitleRaw} | Lark Elwood (Dark Romance)`
+        : 'Dark romance reading lists | Lark Elwood';
     const desc = (
         (meta.seoDescription && String(meta.seoDescription).trim()) ||
         (meta.seoSnippet && String(meta.seoSnippet).trim()) ||
@@ -231,7 +231,7 @@ function injectHead(html, meta, canonicalUrl) {
         'Dark romance journal entry by Lark Elwood, author of No Favors.'
     ).slice(0, 320);
     const ogUrl = meta.ogUrl ? ogImageUrl(meta.ogUrl) : '';
-    const ogAlt = meta.ogAlt || meta.title || 'Lark Elwood — dark romance';
+    const ogAlt = meta.ogAlt || meta.title || 'Lark Elwood, dark romance';
     const w = typeof meta.ogW === 'number' ? meta.ogW : '';
     const h = typeof meta.ogH === 'number' ? meta.ogH : '';
     const noindex = meta.noindex === true;
@@ -256,7 +256,7 @@ function injectHead(html, meta, canonicalUrl) {
         `<meta property="og:type" content="article">` +
         `<meta property="og:site_name" content="Lark Elwood">` +
         `<meta property="og:locale" content="en_US">` +
-        `<meta property="og:title" content="${escAttr(meta.title || 'Five dark romance picks — Lark Elwood')}">` +
+        `<meta property="og:title" content="${escAttr(meta.title || 'Five dark romance picks | Lark Elwood')}">` +
         `<meta property="og:description" content="${escAttr(desc)}">` +
         `<meta property="og:url" content="${escAttr(canonicalUrl)}">` +
         (ogUrl
@@ -281,14 +281,14 @@ function injectHead(html, meta, canonicalUrl) {
         `<meta name="twitter:card" content="summary_large_image">` +
         `<meta name="twitter:site" content="@larkelwood">` +
         `<meta name="twitter:creator" content="@larkelwood">` +
-        `<meta name="twitter:title" content="${escAttr(meta.title || 'Five dark romance picks — Lark Elwood')}">` +
+        `<meta name="twitter:title" content="${escAttr(meta.title || 'Five dark romance picks | Lark Elwood')}">` +
         `<meta name="twitter:description" content="${escAttr(desc)}">` +
         (ogUrl
             ? `<meta name="twitter:image" content="${escAttr(ogUrl)}">` +
               `<meta name="twitter:image:alt" content="${escAttr(ogAlt)}">`
             : '') +
         `<link rel="canonical" href="${escAttr(canonicalUrl)}">` +
-        `<link rel="alternate" type="application/rss+xml" title="Lark Elwood — Five-Book Dark Romance Lists" href="${escAttr(SITE_ORIGIN + '/feed.xml')}">` +
+        `<link rel="alternate" type="application/rss+xml" title="Lark Elwood's Dark Romance Reading Lists" href="${escAttr(SITE_ORIGIN + '/feed.xml')}">` +
         `<script type="application/ld+json">${escJson(articleJsonLd)}</script>` +
         `<script type="application/ld+json">${escJson(breadcrumbJsonLd)}</script>`;
 
@@ -305,6 +305,24 @@ function injectHead(html, meta, canonicalUrl) {
     }
 
     return out;
+}
+
+/** Em/en dashes read as machine-written; swap them for plain punctuation (mirrors lib/sanity.js). */
+function stripDashes(value) {
+    if (typeof value === 'string') {
+        return value
+            .replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, '$1 to $2')
+            .replace(/\s*[\u2013\u2014]\s*/g, ', ')
+            .replace(/,\s*([,.;:!?])/g, '$1')
+            .replace(/^,\s*/, '');
+    }
+    if (Array.isArray(value)) return value.map(stripDashes);
+    if (value && typeof value === 'object') {
+        const out = {};
+        for (const k of Object.keys(value)) out[k] = stripDashes(value[k]);
+        return out;
+    }
+    return value;
 }
 
 export default async (request, context) => {
