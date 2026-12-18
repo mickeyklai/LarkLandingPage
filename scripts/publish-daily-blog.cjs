@@ -25,7 +25,7 @@
  *
  * Optional:
  *   SANITY_DATASET (default production), SANITY_API_VERSION (default 2024-01-01)
- *   GROQ_MODEL (default llama-3.3-70b-versatile)
+ *   GROQ_MODEL (default openai/gpt-oss-120b)
  *   BLOG_RUN_DATE=YYYY-MM-DD — pin the calendar day (slug + topic rotation + idempotency)
  *   BLOG_MULTIPLE_PER_DAY — set "1" or "true" to allocate the next free slug (base, base-2, …) when base is taken
  *   BLOG_PUBLISHED_AT — ISO datetime for publishedAt (default: now UTC)
@@ -616,8 +616,14 @@ function stripJsonFence(text) {
 }
 
 function normalizeHeroImages(parsed, title) {
-    const arr = parsed.heroImages;
+    let arr = parsed.heroImages || parsed.hero_images || parsed.images;
+    if (Array.isArray(arr) && arr.length > 3) arr = arr.slice(0, 3);
+    if (Array.isArray(arr) && arr.length > 0 && arr.length < 3) {
+        while (arr.length < 3) arr.push({ ...arr[arr.length - 1] });
+    }
     if (!Array.isArray(arr) || arr.length !== 3) {
+        // eslint-disable-next-line no-console
+        console.error('Model JSON keys:', Object.keys(parsed || {}).join(', '));
         throw new Error('Groq JSON must include heroImages: exactly 3 objects { imageAlt, imageCaption, imagePrompt }');
     }
     const t = String(title || '').trim() || 'Lark Elwood journal';
@@ -639,6 +645,56 @@ function normalizeHeroImages(parsed, title) {
             imageCaption: ic || `${t} · mood ${idx + 1} · Lark Elwood`,
         };
     });
+}
+
+/** Real, published dark romance books the generator may recommend. Never let the model invent titles. */
+const REAL_BOOK_INFO = [
+    ['Corrupt by Penelope Douglas', 'Devil\'s Night #1. Erika and Michael Crist in rich Thunder Bay; revenge, masked Devil\'s Night pranks, dark obsession.'],
+    ['Hideaway by Penelope Douglas', 'Devil\'s Night #2. Kai and Banks; revenge, a secret society, a mysterious hidden house, dangerous pursuit.'],
+    ['Kill Switch by Penelope Douglas', 'Devil\'s Night #3. Damon and Winter, who is blind; a toxic high school past turned dark adult obsession.'],
+    ['Bully by Penelope Douglas', 'Fall Away #1. Tate and Jared, former best friends next door; high school bully, enemies to lovers.'],
+    ['Punk 57 by Penelope Douglas', 'Misha and Ryen, longtime pen pals who meet at school; mean-girl heroine, hidden identity, angsty bully romance.'],
+    ['Twisted Love by Ana Huang', 'Twisted #1. Alex Volkov and Ava; brother\'s best friend, cold morally grey hero with a revenge plan.'],
+    ['Twisted Games by Ana Huang', 'Twisted #2. Rhys and Princess Bridget; bodyguard romance, forbidden, slow burn.'],
+    ['Twisted Hate by Ana Huang', 'Twisted #3. Josh and Jules; enemies with benefits, banter, heat.'],
+    ['King of Wrath by Ana Huang', 'Kings of Sin #1. Dante Russo and Vivian; billionaire arranged marriage, cold possessive hero.'],
+    ['Haunting Adeline by H.D. Carlton', 'Zade stalks Adeline in her inherited old manor; stalker romance, very dark, many content warnings.'],
+    ['Hunting Adeline by H.D. Carlton', 'Sequel to Haunting Adeline. Zade hunts for Adeline after she is taken; very dark, rescue and vengeance.'],
+    ['God of Malice by Rina Kent', 'Legacy of Gods #1. Killian and Glyndon at an elite university; obsessive morally black hero, stalker vibes.'],
+    ['Deviant King by Rina Kent', 'Royal Elite #1. Aiden King and Elsa at an elite school; ruthless bully hero, buried secrets, enemies to lovers.'],
+    ['Vicious by L.J. Shen', 'Sinners of Saint #1. Vicious and Emilia; he bullied her in high school, years later he wants her back on his terms.'],
+    ['Pretty Reckless by L.J. Shen', 'All Saints High #1. Daria and Penn; high school enemies forced close, sharp banter, angst.'],
+    ['Paper Princess by Erin Watt', 'The Royals #1. Ella Harper is taken in by the rich Royal family; Reed Royal is cold and cruel at their prep school.'],
+    ['Den of Vipers by K.A. Knight', 'Ryder is taken by four dangerous criminals; why choose, mafia-style darkness, possessive men.'],
+    ['The Sweetest Oblivion by Danielle Lori', 'Made #1. Nico Russo and Elena in a mafia family; he is meant for her sister, forbidden and possessive.'],
+    ['Butcher & Blackbird by Brynne Weaver', 'Two serial killers who hunt other killers fall for each other; dark romcom, murder and banter.'],
+    ['The Ritual by Shantel Tessier', 'L.O.R.D. #1. Ryat and Blakely at Barrington University; a secret society, a forced vow, dark academia.'],
+    ['Dark Notes by Pam Godwin', 'Ivory, an 18-year-old piano student at a music conservatory, and her strict instructor Emeric; forbidden, very dark.'],
+    ['Captive in the Dark by C.J. Roberts', 'The Dark Duet #1. Caleb abducts Olivia; captive romance, extremely dark.'],
+    ['Priest by Sierra Simone', 'Father Tyler Bell and Poppy; forbidden priest romance, explicit, faith and desire.'],
+    ['Flock by Kate Stewart', 'Ravenhood #1. Cecelia spends a summer in a small Southern town and gets tangled with a secret brotherhood; love triangle.'],
+    ['Brutal Prince by Sophie Lark', 'Brutal Birthright #1. Callum Griffin and Aida Gallo; rival mafia families, forced marriage, enemies to lovers.'],
+];
+const REAL_BOOKS = REAL_BOOK_INFO.map(([b]) => b);
+
+const normBook = (x) =>
+    String(x || '')
+        .replace(/\*/g, '')
+        .replace(/[’']/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+
+function checkRealBooks(relatedAuthorsBooks, paragraphs) {
+    const allowed = new Set(REAL_BOOKS.map(normBook));
+    const bad = relatedAuthorsBooks.filter((b) => !allowed.has(normBook(b)));
+    const body = paragraphs.join(' ').toLowerCase();
+    const missing = relatedAuthorsBooks.filter((b) => !body.includes(normBook(b).split(' by ')[0]));
+    if (bad.length || missing.length || relatedAuthorsBooks.length !== 5) {
+        const e = new Error(`BOOK_CHECK failed. Not on list: [${bad.join('; ')}] Not in body: [${missing.join('; ')}]`);
+        e.bookCheck = true;
+        throw e;
+    }
 }
 
 async function generateCopy({ runDate, topicSlug, stub }) {
@@ -707,11 +763,11 @@ async function generateCopy({ runDate, topicSlug, stub }) {
         throw new Error('GROQ_API_KEY is not set (or pass --stub with --dry-run)');
     }
 
-    const model = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+    const model = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
     const themeHuman = slugToThemeTitle(topicSlug);
     const siteOrigin = blogPublicUrl();
     const newsletterUrl = readerListCtaUrl();
-    const prompt = `You are Lark Elwood, author of the dark romance novel No Favors (a dark bully romance set around Grayson Prep: dark academia, a morally grey, obsessive and possessive hero, explicit, for readers 18+, out February 26, 2027). You publish READING LISTS for larkelwood.com: Pinterest-friendly "five dark romance books" roundups for readers who binge morally grey, obsessive, high-stakes romance. Every post compares the genre to your debut novel No Favors with a warm "if you crushed this stack, you'll want No Favors next" bridge, editorial comparison ONLY, never imply another author endorses you.
+    const prompt = `You are Lark Elwood, author of the dark romance novel No Favors (a dark bully romance set around Grayson Prep: dark academia, a morally grey, obsessive and possessive hero, explicit, for readers 18+, coming in 2027). You publish READING LISTS for larkelwood.com: Pinterest-friendly "five dark romance books" roundups for readers who binge morally grey, obsessive, high-stakes romance. Every post compares the genre to your debut novel No Favors with a warm "if you crushed this stack, you'll want No Favors next" bridge, editorial comparison ONLY, never imply another author endorses you.
 
 Your output is consumed by strict automation: invalid JSON, fewer than 6 paragraphs, or fewer than 3 heroImages objects will be rejected. Count before you answer.
 
@@ -731,6 +787,10 @@ Post format (every post):
 Pinterest & discovery:
 - Imagery is book-list / reading-aesthetic: towering shelves, annotated TBR notes, candles, rain glass, steam mugs, moody reading nooks, not lifestyle baking or outfit-of-the-day anymore unless the seed theme explicitly ties reading to a setting.
 - **Titles, excerpts, seo fields** should include long-tail reader searches: "dark romance book recommendations", "books like [famous comp]", "morally grey romance", "spicy dark romance", tropes from the seed theme.
+
+BOOK LIST (hard rule): choose all five picks ONLY from this list of real published books, spelled exactly as written. Any book not on this list will be rejected and the post discarded:
+${REAL_BOOK_INFO.map(([b, p]) => '- ' + b + ': ' + p).join('\n')}
+Describe each pick ONLY with facts from its line above (setting, couple, tropes). Do not invent settings, professions or plot details that are not in its line.
 
 Seed theme (editorial anchor ${runDate}): "${themeHuman}": shape the five picks and prose to match WITHOUT inventing fake books. Only recommend **real traditionally or indie published novels** you are confident exist; if unsure, substitute a different well-known verified title.
 
@@ -793,7 +853,7 @@ Return a single JSON object ONLY (no markdown, no prose outside the object). Sha
 
 Replace every Example with your own original copy for this post (do not copy the examples verbatim).`;
 
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const groqFetch = (body) => fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: {
             Authorization: `Bearer ${apiKey}`,
@@ -802,7 +862,8 @@ Replace every Example with your own original copy for this post (do not copy the
         body: JSON.stringify({
             model,
             temperature: 0.72,
-            max_tokens: 6144,
+            max_tokens: 7000,
+            ...(/gpt-oss/.test(model) ? { reasoning_effort: 'low' } : {}),
             ...(process.env.GROQ_JSON_MODE === '0' || process.env.GROQ_JSON_MODE === 'false'
                 ? {}
                 : { response_format: { type: 'json_object' } }),
@@ -816,6 +877,13 @@ Replace every Example with your own original copy for this post (do not copy the
             ],
         }),
     });
+    let res = await groqFetch();
+    for (let attempt = 1; res.status === 429 && attempt <= 4; attempt++) {
+        // eslint-disable-next-line no-console
+        console.log(`Groq rate limit, waiting 65s (attempt ${attempt}/4)`);
+        await new Promise((r) => setTimeout(r, 65000));
+        res = await groqFetch();
+    }
 
     if (!res.ok) {
         const errText = await res.text().catch(() => '');
@@ -867,6 +935,7 @@ Replace every Example with your own original copy for this post (do not copy the
     if (relatedAuthorsBooks.length > 5) {
         relatedAuthorsBooks = relatedAuthorsBooks.slice(0, 5);
     }
+    if (!stub) checkRealBooks(relatedAuthorsBooks, paragraphs);
     if (relatedAuthorsBooks.length < 5) {
         const seenLow = new Set(relatedAuthorsBooks.map((x) => x.toLowerCase()));
         for (const cand of ROUNDUP_BOOK_PAD) {
@@ -1030,7 +1099,18 @@ async function main() {
             : `Run date (UTC): ${runDate}  topic: ${topicSlug}  slug: ${slugCurrent}`,
     );
 
-    const copy = await generateCopy({ runDate, topicSlug, stub });
+    let copy;
+    for (let attempt = 1; ; attempt++) {
+        try {
+            copy = await generateCopy({ runDate, topicSlug, stub });
+            break;
+        } catch (err) {
+            if (!err.bookCheck || attempt >= 3) throw err;
+            // eslint-disable-next-line no-console
+            console.log(`${err.message} Retrying (${attempt}/3) after 65s`);
+            await new Promise((r) => setTimeout(r, 65000));
+        }
+    }
     const bodyImageCount = 3;
     const countRaw = process.env.BLOG_MAINIMAGE_PIN_PATCH_COUNT;
     const parsedCount = Number(countRaw);
